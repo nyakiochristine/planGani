@@ -1,0 +1,42 @@
+/* Electric Violet & Nightfall — derived from the supplied alternate design. */
+:root { --bg:#121316; --surface:#1b1b1f; --input:#1e2025; --text:#f5f6f8; --muted:#a3a3b2; --coral:#a855f7; --gold:#ec4899; --green:#a855f7; }
+.brand span,.eyebrow,.create-flow h1 i { color:#b76dff; }
+.brand { display:flex; flex-direction:column; align-items:flex-start; line-height:1; }
+.brand .wordmark { color:#fff; }
+.brand small { margin-top:5px; color:#a3a3b2; font:500 9px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing:.03em; }
+.vibe.selected { border-color:#a855f7; box-shadow:0 0 20px rgba(168,85,247,.42); }
+.primary { background:#a855f7; color:#fff; box-shadow:0 8px 22px rgba(168,85,247,.35); }
+.field-card input:focus,.rsvp-card input:focus,.rsvp-card textarea:focus { border-color:#a855f7; box-shadow:0 0 0 3px rgba(168,85,247,.12); }
+.status-row .active { border-color:#a855f7; color:#ddb7ff; background:rgba(168,85,247,.12); }
+.sun { background:linear-gradient(155deg,#a855f7,#ec4899 52%,#18151f); }
+.turn { background:linear-gradient(155deg,#32085c,#a855f7 48%,#ec4899); }
+.craft { background:linear-gradient(155deg,#2a1958,#7a3a81 58%,#201927); }
+.well { background:linear-gradient(155deg,#30305f,#3d2361 55%,#171822); }
+.meter i { background:linear-gradient(90deg,#a855f7,#ec4899); }
+.metrics b { color:#b76dff; }
+.guest small,.invite-copy a { color:#ffb0cd; }
+.going { color:#b76dff; }.maybe { color:#ffb0cd; }
+.form-error { min-height:1.2em; margin:0 0 8px; color:#ffb4ab; font-size:13px; }
+
+/* Keyboard, screen-reader and motion support */
+.skip-link { position:absolute; z-index:20; top:0; left:16px; transform:translateY(-120%); padding:12px 16px; border-radius:0 0 10px 10px; background:#f5f6f8; color:#210035; font-weight:700; text-decoration:none; }
+.skip-link:focus { transform:translateY(0); }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,#content:focus { outline:3px solid #f0dbff; outline-offset:3px; }
+.primary { color:#210035; }
+.vibe b { background:#f0dbff; color:#2c0051; }
+.guest button:focus-visible { outline-color:#f0dbff; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
+
+.theme-toggle { border:1px solid rgba(221,183,255,.45) !important; border-radius:999px !important; color:#f0dbff !important; padding:7px 10px !important; }
+html[data-theme="light"] { --bg:#f7f5fa; --surface:#ffffff; --input:#f0edf5; --text:#241c2c; --muted:#625b6b; --coral:#6d28d9; --gold:#be185d; --green:#6d28d9; }
+html[data-theme="light"] .nav { border-color:#241c2c18; }
+html[data-theme="light"] .brand .wordmark { color:#241c2c; }
+html[data-theme="light"] .brand small { color:#625b6b; }
+html[data-theme="light"] .field-card,html[data-theme="light"] .settings,html[data-theme="light"] .rsvp-card,html[data-theme="light"] .capacity,html[data-theme="light"] .guest { border-color:#241c2c16; box-shadow:0 8px 24px #4c1d9510; }
+html[data-theme="light"] .field-card input,html[data-theme="light"] .rsvp-card input,html[data-theme="light"] .rsvp-card textarea,html[data-theme="light"] .status-row button,html[data-theme="light"] .metrics div { color:#241c2c; }
+html[data-theme="light"] .field-card input::placeholder,html[data-theme="light"] .rsvp-card input::placeholder,html[data-theme="light"] .rsvp-card textarea::placeholder { color:#756d7d; }
+html[data-theme="light"] .primary { background:#6d28d9; color:#fff; box-shadow:0 8px 22px rgba(109,40,217,.25); }
+html[data-theme="light"] .theme-toggle { border-color:#6d28d955 !important; color:#4c1d95 !important; }
+html[data-theme="light"] .vibe.selected { border-color:#6d28d9; }
+html[data-theme="light"] .skip-link { background:#241c2c; color:#fff; }
