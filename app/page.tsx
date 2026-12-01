@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "../lib/firebase";
 
 type View = "create" | "invite" | "dashboard";
 type Status = "Going" | "Maybe" | "Out";
@@ -34,7 +36,9 @@ export default function Home() {
   const [rsvpMessage, setRsvpMessage] = useState("");
   const [rsvpError, setRsvpError] = useState("");
   const [theme, setTheme] = useState<"light" | "dark">("dark");
-  const counts = useMemo(() => guests.reduce<Record<Status, number>>((total, { status }) => { total[status] += 1; return total; }, { Going: 8, Maybe: 2, Out: 2 }), [guests]);
+  const [liveCounts, setLiveCounts] = useState<Record<Status, number> | null>(null);
+  const localCounts = useMemo(() => guests.reduce<Record<Status, number>>((total, { status }) => { total[status] += 1; return total; }, { Going: 8, Maybe: 2, Out: 2 }), [guests]);
+  const counts = liveCounts ?? localCounts;
   const going = counts.Going;
   const shareText = `✨ You're invited to ${title}! 🌅 Sat 14 Nov @ 4PM at ${venue}. Tap to RSVP in 2 seconds: plangani.app/e/rooftop-sundowner`;
 
@@ -44,6 +48,13 @@ export default function Home() {
     setTheme(stored ?? preferred);
   }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; window.localStorage.setItem("plangani-theme", theme); }, [theme]);
+  useEffect(() => {
+    if (mode !== "dashboard" || process.env.NEXT_PUBLIC_DEMO_MODE === "true") return;
+    return onSnapshot(doc(db, "events", "rooftop-sundowner"), (snapshot) => {
+      const data = snapshot.data()?.rsvpCounts;
+      if (data) setLiveCounts({ Going: data.going ?? 0, Maybe: data.maybe ?? 0, Out: data.out ?? 0 });
+    });
+  }, [mode]);
 
   function createPlan(e: FormEvent) { e.preventDefault(); setMode("invite"); }
   async function submitRsvp(e: FormEvent) {
