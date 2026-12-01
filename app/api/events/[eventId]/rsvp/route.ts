@@ -1,6 +1,6 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminDb } from "@/lib/firebase-admin";
+import { getAdminDb } from "../../../../../lib/firebase-admin";
 
 const STATUSES = new Set(["Going", "Maybe", "Out"]);
 const attempts = new Map<string, number[]>();
